@@ -30,7 +30,9 @@ section{position:relative;z-index:1}
 .mcard{width:clamp(160px,19vw,250px);background:#fff;border-radius:30px;box-shadow:0 8px 24px #0002;border:6px solid #fff;padding:0 0 12px;display:flex;flex-direction:column;align-items:center;transition:transform .2s}
 .mcard:hover{transform:translateY(-6px) rotate(-1deg)}
 .mcard:active{transform:scale(.96)}
-.mcard .ic{width:100%;aspect-ratio:1.1;border-radius:24px;display:grid;place-items:center;font-size:clamp(58px,7vw,98px)}
+.mcard .ic{width:100%;aspect-ratio:1.1;border-radius:24px;display:grid;place-items:center;font-size:clamp(58px,7vw,98px);min-height:0;overflow:hidden;position:relative}
+.mcard .ic img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 4px 6px #0002)}
+.plate .f img{height:1.2em;width:auto;object-fit:contain}
 .mcard .t{font-size:clamp(20px,2.2vw,29px);font-weight:700;margin-top:8px;text-align:center;line-height:1.1}
 .mcard .d{font-size:clamp(14px,1.3vw,18px);color:#778;text-align:center;padding:2px 8px 0}
 
@@ -137,10 +139,10 @@ video{width:min(92vw,calc(125*var(--vh)));max-height:calc(72*var(--vh));border-r
 <section id="s-menu">
   <p class="lead">👅 I taste with my tongue! Yum yum!</p>
   <div class="menu">
-    <button class="mcard" data-go="how"><div class="ic" style="background:#ffe3ec">👅</div><div class="t">How Do I Taste?</div><div class="d">Tongue, taste buds, brain</div></button>
-    <button class="mcard" data-go="watch"><div class="ic" style="background:#e3f0ff">📺</div><div class="t">Watch</div><div class="d">Videos about taste</div></button>
-    <button class="mcard" data-go="cards"><div class="ic" style="background:#f0e6ff">🃏</div><div class="t">Taste Cards</div><div class="d">How does it taste?</div></button>
-    <button class="mcard" data-go="plates"><div class="ic" style="background:#e7f8e3">🍽️</div><div class="t">Taste Plates</div><div class="d">Put the food on the right plate</div></button>
+    <button class="mcard" data-go="how"><div class="ic" style="background:#ffe3ec"><img src="../IMAGENES/TASTE/taste_menu_tongue.png" alt=""></div><div class="t">How Do I Taste?</div><div class="d">Tongue, taste buds, brain</div></button>
+    <button class="mcard" data-go="watch"><div class="ic" style="background:#e3f0ff"><img src="../IMAGENES/TASTE/taste_menu_tv.png" alt=""></div><div class="t">Watch</div><div class="d">Videos about taste</div></button>
+    <button class="mcard" data-go="cards"><div class="ic" style="background:#f0e6ff"><img src="../IMAGENES/TASTE/taste_menu_cards.png" alt=""></div><div class="t">Taste Cards</div><div class="d">How does it taste?</div></button>
+    <button class="mcard" data-go="plates"><div class="ic" style="background:#e7f8e3"><img src="../IMAGENES/TASTE/taste_menu_plate.png" alt=""></div><div class="t">Taste Plates</div><div class="d">Put the food on the right plate</div></button>
   </div>
 </section>
 
@@ -248,7 +250,7 @@ const CARDS=[
 ];
 /* Taste Plates game */
 const PLATES=[
-  {id:'sweet', face:'😋'},{id:'salty', face:'🧂'},{id:'sour', face:'😖'},{id:'bitter',face:'😝'},{id:'spicy', face:'🥵'},
+  {id:'sweet', face:'😋', img:'taste_sweets.png'},{id:'salty', face:'🧂'},{id:'sour', face:'😖'},{id:'bitter',face:'😝'},{id:'spicy', face:'🥵'},
 ];
 const FOODS=[
   {name:'chocolate', e:'🍫', t:'sweet'},{name:'ice cream', e:'🍦', t:'sweet'},{name:'donut', e:'🍩', t:'sweet'},
@@ -374,7 +376,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStage()});
 
 /* ---------- TASTE PLATES ---------- */
 let pQueue=[],pRound=0,pScore=0,pCur=null,pLock=false;
-$('plates').innerHTML=PLATES.map(p=>`<button class="plate" data-t="${p.id}"><div class="f">${p.face}</div><div class="n">${p.id}</div><div class="pile"></div></button>`).join('');
+$('plates').innerHTML=PLATES.map(p=>`<button class="plate" data-t="${p.id}"><div class="f">${p.img?`<img src="${IMG+p.img}" alt="">`:p.face}</div><div class="n">${p.id}</div><div class="pile"></div></button>`).join('');
 function pStars(){$('pStars').innerHTML=Array.from({length:PLATE_ROUNDS},(_,i)=>`<span class="${i<pScore?'':'off'}">⭐</span>`).join('')}
 function startPlates(){
   // at least one food of each taste, then fill up randomly
