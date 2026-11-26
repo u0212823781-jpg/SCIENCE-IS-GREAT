@@ -32,7 +32,7 @@ section{position:relative;z-index:1}
 .mcard:active{transform:scale(.96)}
 .mcard .ic{width:100%;aspect-ratio:1.1;border-radius:24px;display:grid;place-items:center;font-size:clamp(58px,7vw,98px);min-height:0;overflow:hidden;position:relative}
 .mcard .ic img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 4px 6px #0002)}
-.plate .f img{height:1.2em;width:auto;object-fit:contain}
+.plate .f img{width:1.9em;height:1.9em;object-fit:cover;object-position:center 30%;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0003}
 .mcard .t{font-size:clamp(20px,2.2vw,29px);font-weight:700;margin-top:8px;text-align:center;line-height:1.1}
 .mcard .d{font-size:clamp(14px,1.3vw,18px);color:#778;text-align:center;padding:2px 8px 0}
 
@@ -95,6 +95,7 @@ video{width:min(92vw,calc(125*var(--vh)));max-height:calc(72*var(--vh));border-r
 @keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}92%{transform:rotate(5deg)}}
 .panel .wd{font-size:clamp(40px,calc(9*var(--vh)),76px);font-weight:700;color:var(--purple);min-height:1.3em;line-height:1.2}
 .panel .wd .face{font-size:.8em}
+.panel .wd .face img{height:2.4em;width:auto;vertical-align:middle;border-radius:16px;border:4px solid #fff;box-shadow:0 3px 8px #0003}
 .close{position:absolute;top:8px;right:10px;width:50px;height:50px;border-radius:50%;background:#fff;font-size:26px;font-weight:700;color:var(--purple)}
 .panel .nav{display:flex;justify-content:center;gap:12px;padding:6px 10px calc(2*var(--vh))}
 
@@ -238,21 +239,22 @@ const VIDEOS=[
 ];
 /* Taste Cards (the flashcards) */
 const CARDS=[
-  {taste:'sour',  food:'lemon',        img:'sour_lemon.png',          face:'😖'},
-  {taste:'salty', food:'crisps',       img:'salty_crisps.png',        face:'🧂'},
-  {taste:'sweet', food:'candyfloss',   img:'sweet_candyfloss.png',    face:'😋'},
-  {taste:'bitter',food:'grapefruit',   img:'bitter_grapefruit.png',   face:'😝'},
-  {taste:'spicy', food:'chilli',       img:'spicy_chilli.png',        face:'🥵'},
+  {taste:'sour',  food:'lemon',        img:'sour_lemon.png',          face:'😖',kid:'kid_sour.jpg'},
+  {taste:'salty', food:'crisps',       img:'salty_crisps.png',        face:'🧂',kid:'kid_salty.jpg'},
+  {taste:'sweet', food:'candyfloss',   img:'sweet_candyfloss.png',    face:'😋',kid:'kid_sweet.jpg'},
+  {taste:'bitter',food:'grapefruit',   img:'bitter_grapefruit.png',   face:'😝',kid:'kid_bitter.jpg'},
+  {taste:'spicy', food:'chilli',       img:'spicy_chilli.png',        face:'🥵',kid:'kid_spicy.jpg'},
   {taste:'tangy', food:'ketchup',      img:'tangy_ketchup.png',       face:'😬'},
-  {taste:'nutty', food:'peanut butter',img:'nutty_peanut_butter.png', face:'🥜'},
-  {taste:'bland', food:'crackers',     img:'bland_crackers.png',      face:'😐'},
+  {taste:'nutty', food:'peanut butter',img:'nutty_peanut_butter.png', face:'🥜',kid:'kid_nutty.jpg'},
+  {taste:'bland', food:'crackers',     img:'bland_crackers.png',      face:'😐',kid:'kid_bland.jpg'},
   {taste:'umami', food:'soup',         img:'umami_soup.png',          face:'🤤'},
 ];
 /* Taste Plates game */
 const PLATES=[
-  {id:'sweet', face:'😋', img:'taste_sweets.png'},{id:'salty', face:'🧂'},{id:'sour', face:'😖'},{id:'bitter',face:'😝'},{id:'spicy', face:'🥵'},
+  {id:'sweet', face:'😋', img:'kid_sweet.jpg'},{id:'salty', face:'🧂', img:'kid_salty.jpg'},{id:'sour', face:'😖', img:'kid_sour.jpg'},{id:'bitter',face:'😝', img:'kid_bitter.jpg'},{id:'spicy', face:'🥵', img:'kid_spicy.jpg'},
 ];
 const FOODS=[
+  {name:'sweets', img:'taste_sweets.png', t:'sweet'},
   {name:'chocolate', e:'🍫', t:'sweet'},{name:'ice cream', e:'🍦', t:'sweet'},{name:'donut', e:'🍩', t:'sweet'},
   {name:'cake', e:'🍰', t:'sweet'},{name:'lollipop', e:'🍭', t:'sweet'},{name:'candyfloss', img:'sweet_candyfloss.png', t:'sweet'},
   {name:'chips', e:'🍟', t:'salty'},{name:'crisps', img:'salty_crisps.png', t:'salty'},{name:'cheese', e:'🧀', t:'salty'},
@@ -364,7 +366,7 @@ drawCards();
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.tcard');if(b)openCard(+b.dataset.i)});
 function openCard(i){ci=i;const c=CARDS[i];$('stImg').src=IMG+c.img;$('stImg').alt=c.food;$('stWord').innerHTML='?';$('stTell').disabled=false;
   $('stage').classList.remove('hidden');say(`${plural(c.food)?'Look! '+c.food[0].toUpperCase()+c.food.slice(1):'Look! '+art(c.food).replace(/^./,x=>x.toUpperCase())}. How does it taste?`);}
-function tell(){const c=CARDS[ci];$('stWord').innerHTML=`${c.taste} <span class="face">${c.face}</span>`;$('stTell').disabled=true;
+function tell(){const c=CARDS[ci];$('stWord').innerHTML=`${c.taste} <span class="face">${c.kid?`<img src="${IMG+c.kid}" alt="">`:c.face}</span>`;$('stTell').disabled=true;
   seen.add(ci);drawCards();confetti(35);say(`It tastes ${c.taste}!`);}
 function closeStage(){if(!$('stage').classList.contains('hidden')){$('stage').classList.add('hidden');hush();}}
 $('stTell').onclick=tell;
