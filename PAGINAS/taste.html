@@ -51,14 +51,15 @@ video{width:min(92vw,calc(125*var(--vh)));max-height:calc(72*var(--vh));border-r
 .storybox{display:flex;justify-content:center;padding:0 3vw;margin-top:calc(1.5*var(--vh))}
 #story{width:min(94vw,calc(118*var(--vh)));height:auto;background:#fff;border-radius:30px;box-shadow:0 8px 24px #0002;display:block}
 #story text.em{text-anchor:middle;dominant-baseline:central}
-#sFood{transition:transform 1s cubic-bezier(.4,1.3,.5,1),opacity .6s}
-#story.inmouth #sFood{transform:translate(0,215px) scale(.55);transform-box:fill-box;transform-origin:center}
-#story.chewed #sFood{opacity:0}
-#jaw{transform-box:fill-box;transform-origin:top}
+#sFood,#sFoodImg{transition:transform 1s cubic-bezier(.4,1.3,.5,1),opacity .6s;transform-box:fill-box;transform-origin:center}
+#story.inmouth #sFood,#story.inmouth #sFoodImg{transform:translate(0,190px) scale(.45)}
+#story.chewed #sFood,#story.chewed #sFoodImg{opacity:0}
+#jaw{transform-box:fill-box;transform-origin:center}
 #story.chew #jaw{animation:chew .45s ease-in-out infinite}
-@keyframes chew{50%{transform:scaleY(.55)}}
-#buds circle{transition:fill .4s}
-#story.budsOn #buds circle{fill:#ffe14d;animation:twinkle 1s ease-in-out infinite}
+#jaw{transform-origin:center}
+@keyframes chew{50%{transform:scale(1.04,.9)}}
+#buds circle{opacity:0;transition:opacity .4s}
+#story.budsOn #buds circle{opacity:1;animation:twinkle 1s ease-in-out infinite}
 #buds circle:nth-child(3n){animation-delay:.3s}#buds circle:nth-child(3n+1){animation-delay:.6s}
 @keyframes twinkle{50%{opacity:.5}}
 #zoomBub{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:bottom right;transition:all .5s cubic-bezier(.3,1.6,.5,1)}
@@ -147,35 +148,22 @@ video{width:min(92vw,calc(125*var(--vh)));max-height:calc(72*var(--vh));border-r
 <section id="s-how" class="hidden">
   <div class="storybox">
     <svg id="story" viewBox="0 0 1000 470" aria-label="How we taste">
+      <defs><clipPath id="budClip"><circle cx="160" cy="150" r="104"/></clipPath></defs>
       <!-- message to brain -->
       <path class="msg" d="M560 345 C 700 330, 700 190, 830 150"/>
       <!-- mouth -->
-      <g>
-        <ellipse cx="420" cy="320" rx="205" ry="125" fill="#ffd9bd"/>
-        <ellipse cx="420" cy="300" rx="170" ry="50" fill="#e8466a"/>
-        <g id="jaw">
-          <path d="M250 300 Q420 300 590 300 Q420 470 250 300Z" fill="#e8466a"/>
-          <path d="M275 305 Q420 305 565 305 Q420 440 275 305Z" fill="#6b1830"/>
-          <ellipse cx="420" cy="360" rx="105" ry="45" fill="#ff8fa8"/>
-          <line x1="420" y1="330" x2="420" y2="385" stroke="#e86a87" stroke-width="5" stroke-linecap="round"/>
-          <g id="buds" fill="#ffb3c4">
-            <circle cx="350" cy="350" r="7"/><circle cx="380" cy="340" r="6"/><circle cx="395" cy="370" r="7"/><circle cx="445" cy="345" r="6"/>
-            <circle cx="470" cy="368" r="7"/><circle cx="495" cy="348" r="6"/><circle cx="365" cy="380" r="5"/><circle cx="455" cy="388" r="5"/><circle cx="335" cy="368" r="5"/><circle cx="505" cy="372" r="5"/>
-          </g>
-        </g>
-        <path d="M265 300 Q420 285 575 300 L565 318 Q420 302 275 318Z" fill="#fff"/>
-      </g>
+      <g id="jaw"><image href="../IMAGENES/TASTE/taste_mouth.png" x="230" y="163" width="380" height="297"/>
+        <g id="buds" fill="#ffe14d" stroke="#e8a400" stroke-width="2"><circle cx="391" cy="376" r="7"/><circle cx="461" cy="368" r="8"/><circle cx="374" cy="319" r="7"/><circle cx="393" cy="342" r="8"/><circle cx="415" cy="407" r="7"/><circle cx="408" cy="410" r="6"/><circle cx="432" cy="410" r="8"/><circle cx="407" cy="319" r="6"/><circle cx="383" cy="420" r="6"/><circle cx="398" cy="321" r="7"/><circle cx="415" cy="394" r="7"/><circle cx="440" cy="416" r="7"/><circle cx="442" cy="379" r="6"/><circle cx="457" cy="328" r="6"/></g></g>
       <text class="em" id="sFood" x="420" y="90" font-size="130">🍫</text>
+      <image id="sFoodImg" x="335" y="10" width="170" height="160" href=""/>
       <!-- zoom bubble on taste buds -->
       <g id="zoomBub">
-        <line x1="250" y1="225" x2="350" y2="345" stroke="#8d55c7" stroke-width="5" stroke-dasharray="8 8"/>
-        <circle cx="160" cy="150" r="110" fill="#ff8fa8" stroke="#8d55c7" stroke-width="8"/>
-        <g fill="#ffe14d" stroke="#e8a400" stroke-width="3">
-          <circle cx="115" cy="120" r="20"/><circle cx="175" cy="105" r="17"/><circle cx="210" cy="155" r="20"/><circle cx="145" cy="170" r="19"/><circle cx="95" cy="180" r="15"/><circle cx="190" cy="205" r="15"/>
-        </g>
+        <line x1="250" y1="225" x2="390" y2="347" stroke="#8d55c7" stroke-width="5" stroke-dasharray="8 8"/>
+        <image href="../IMAGENES/TASTE/taste_buds.jpg" x="40" y="30" width="240" height="240" preserveAspectRatio="xMidYMid slice" clip-path="url(#budClip)"/>
+        <circle cx="160" cy="150" r="106" fill="none" stroke="#8d55c7" stroke-width="8"/>
         <text x="160" y="295" text-anchor="middle" font-size="34" font-weight="700" fill="#8d55c7" font-family="Fredoka,Arial">taste buds</text>
       </g>
-      <text class="em" x="880" y="95" font-size="110">🧠</text>
+      <image href="../IMAGENES/TASTE/taste_brain.png" x="800" y="25" width="170" height="143"/>
       <g id="noseG"><text class="em" x="700" y="200" font-size="100">👃</text><text class="em" x="740" y="230" font-size="70">🤏</text></g>
       <g id="bub">
         <rect x="560" y="15" width="250" height="90" rx="40" fill="#fff" stroke="#8d55c7" stroke-width="6"/>
@@ -274,10 +262,10 @@ const FOODS=[
 const PLATE_ROUNDS=10;
 /* How do I taste? story foods */
 const STORY=[
-  {e:'🍫',name:'chocolate',t:'sweet',bub:'Sweet! 😋'},
-  {e:'🍋',name:'lemon',t:'sour',bub:'Sour! 😖'},
-  {e:'🍟',name:'chips',t:'salty',bub:'Salty! 🧂'},
-  {e:'☕',name:'coffee',t:'bitter',bub:'Bitter! 😝'},
+  {e:'🍫',img:'story_chocolate.png',name:'chocolate',t:'sweet',bub:'Sweet! 😋'},
+  {e:'🍋',img:'story_lemon.png',name:'lemon',t:'sour',bub:'Sour! 😖'},
+  {e:'🍟',img:'story_chips.png',name:'chips',t:'salty',bub:'Salty! 🧂'},
+  {e:'☕',img:'story_coffee.png',name:'coffee',t:'bitter',bub:'Bitter! 😝'},
   {e:'🌶️',name:'chilli',t:'spicy',bub:'Spicy! 🥵'},
 ];
 
@@ -339,7 +327,7 @@ function startStory(){st=0;showStep();}
 function showStep(){
   const f=STORY[sf],S=STEPS[st],story=$('story');
   story.setAttribute('class',S.c.join(' '));
-  $('sFood').textContent=f.e;$('bubText').textContent=f.bub;
+  $('sFood').textContent=f.img?'':f.e;$('sFoodImg').setAttribute('href',f.img?'../IMAGENES/TASTE/'+f.img:'');$('bubText').textContent=f.bub;
   $('stepText').textContent=S.t.replace('{f}',f.name+' '+f.e);
   document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<=st));
   $('stBack').disabled=st===0;
