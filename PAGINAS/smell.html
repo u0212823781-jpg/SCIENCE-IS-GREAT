@@ -228,9 +228,9 @@ video{width:min(92vw,calc(125*var(--vh)));max-height:calc(72*var(--vh));border-r
   <div class="stars" id="nStars"></div>
   <div id="nPlay" class="foodstage">
     <div class="lq">
-      <button class="nsbtn nice" data-a="nice"><span class="e"><img class="photo" src="../IMAGENES/SMELL/nice_boy.jpg" alt=""></span>Nice!</button>
+      <button class="nsbtn nice" data-a="nice"><span class="e"><img class="photo" src="../IMAGENES/SMELL/btn_good_girl.jpg" alt=""></span>Nice!</button>
       <div><div class="item" id="nItem"></div><div class="itemname" id="nName"></div></div>
-      <button class="nsbtn stinky" data-a="stinky"><span class="e"><img src="../IMAGENES/SMELL/smell_btn_stinky.png" alt=""></span>Stinky!</button>
+      <button class="nsbtn stinky" data-a="stinky"><span class="e"><img class="photo" src="../IMAGENES/SMELL/btn_bad_boy.jpg" alt=""></span>Stinky!</button>
     </div>
   </div>
   <div class="done2 hidden" id="nDone"><h2>Super noses! 🏆</h2><div class="btns"><button class="big green" id="nAgain">▶ Play again</button><button class="big blue" data-go="menu">🏠 Menu</button></div></div>
@@ -275,8 +275,9 @@ const SLIDES=[
 const SMELLS=[
   {name:'flowers', img:'flower.png', a:'nice'},{name:'perfume', img:'nice_perfume.png', a:'nice'},
   {name:'cookies', img:'story_cookies.png', a:'nice'},{name:'pizza', img:'story_pizza.png', a:'nice'},
-  {name:'shampoo', img:'nice_shampoo.png', a:'nice'},{name:'soap', img:'nice_soap.png', a:'nice'},
+  {name:'hand soap', img:'fc_hand_soap.jpg', a:'nice'},
   {name:'chocolate', img:'nice_chocolate.png', a:'nice'},{name:'bread', img:'nice_bread.png', a:'nice'},
+  {name:'lemon', img:'fc_lemon.jpg', a:'nice'},{name:'coffee', img:'fc_coffee.jpg', a:'nice'},{name:'cinnamon', img:'fc_cinnamon.jpg', a:'nice'},
   {name:'socks', img:'stinky_socks2.jpg', a:'stinky'},{name:'rubbish', img:'stinky_rubbish.jpg', a:'stinky'},
   {name:'toilet', img:'stinky_toilet.jpg', a:'stinky'},{name:'skunk', img:'stinky_skunk.jpg', a:'stinky'},
   {name:'stinky cheese', img:'stinky_cheese.jpg', a:'stinky'},{name:'onion', img:'stinky_onion.jpg', a:'stinky'},
@@ -285,12 +286,12 @@ const SMELLS=[
 const NICE_ROUNDS=8;
 /* Where does it come from? (from the PDF) */
 const PAIRS=[
-  {smell:'vinegar',   img:'vinegar.jpg',   from:'grapes',       fimg:'grapes.jpg',        say:'Vinegar comes from grapes.'},
-  {smell:'coffee',    img:'coffee.jpg',    from:'coffee plant', fimg:'coffee_plant.jpg',  say:'Coffee comes from the coffee plant.'},
-  {smell:'cinnamon',  img:'cinnamon.jpg',  from:'cinnamon tree',fimg:'cinnamon_tree.jpg', say:'Cinnamon comes from a tree.'},
-  {smell:'perfume',   img:'nice_perfume.png',   from:'flowers',      fimg:'roses.jpg',         say:'Perfume is made from flowers.'},
-  {smell:'olive oil', img:'olive_oil.jpg', from:'olive tree',   fimg:'olive_tree.jpg',    say:'Olive oil comes from the olive tree.'},
-  {smell:'chocolate', img:'nice_chocolate.png', from:'cocoa beans',  fimg:'cocoa_pods.jpg',    say:'Chocolate comes from cocoa beans.'},
+  {smell:'vinegar',   img:'fc_vinegar.jpg',   from:'grapes',       fimg:'grapes.jpg',        say:'Vinegar comes from grapes.'},
+  {smell:'coffee',    img:'fc_coffee.jpg',    from:'coffee plant', fimg:'coffee_plant.jpg',  say:'Coffee comes from the coffee plant.'},
+  {smell:'cinnamon',  img:'fc_cinnamon.jpg',  from:'cinnamon tree',fimg:'cinnamon_tree.jpg', say:'Cinnamon comes from a tree.'},
+  {smell:'perfume',   img:'fc_perfume.jpg',   from:'flowers',      fimg:'roses.jpg',         say:'Perfume is made from flowers.'},
+  {smell:'olive oil', img:'fc_olive_oil.jpg', from:'olive tree',   fimg:'olive_tree.jpg',    say:'Olive oil comes from the olive tree.'},
+  {smell:'cacao',     img:'fc_cacao.jpg',      from:'cacao pods',   fimg:'cocoa_pods.jpg',    say:'Cacao comes from cacao pods.'},
 ];
 /* How do I smell? story */
 const STORY=[
@@ -428,7 +429,7 @@ document.querySelectorAll('.nsbtn').forEach(b=>b.onclick=()=>{
   if(b.dataset.a===nCur.a){
     nLock=true;b.classList.add('right');nScore++;nStars();
     $(nCur.a==='nice'?'binNice':'binStinky').insertAdjacentHTML('beforeend',`<span title="${nCur.name}">${pic(nCur)}</span>`);
-    confetti(25);say(nCur.a==='nice'?`Mmm! ${cap(nCur.name)} smell nice!`.replace(/(Perfume|Pizza|Shampoo|Soap|Chocolate|Bread) smell/,'$1 smells'):`Yuck! ${cap(nCur.name)}! Stinky!`);
+    confetti(25);say(nCur.a==='nice'?`Mmm! ${cap(nCur.name)} smell nice!`.replace(/(Perfume|Pizza|Shampoo|Hand soap|Chocolate|Bread|Lemon|Coffee|Cinnamon) smell/,'$1 smells'):`Yuck! ${cap(nCur.name)}! Stinky!`);
     nRound++;setTimeout(nextNice,2100);
   }else{b.classList.add('wrong');say('Sniff again!');}
 });
