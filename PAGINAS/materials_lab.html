@@ -28,8 +28,9 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
 .lead b{color:var(--ink)}
 
 /* menu: 3 x 2 */
-.menu{display:grid;grid-template-columns:repeat(3,clamp(150px,19vw,240px));justify-content:center;gap:clamp(14px,2.4vw,30px);padding:calc(1*var(--vh)) 3vw calc(3*var(--vh))}
-@media (max-width:560px){.menu{grid-template-columns:repeat(2,44vw)}}
+.menu{display:flex;flex-wrap:wrap;max-width:1100px;margin:0 auto;justify-content:center;gap:clamp(14px,2.4vw,30px);padding:calc(1*var(--vh)) 3vw calc(3*var(--vh))}
+.menu .mcard{width:clamp(150px,19vw,230px)}
+@media (max-width:560px){.menu .mcard{width:42vw}}
 .mcard{background:#fff;border-radius:30px;box-shadow:0 8px 24px #0002;border:6px solid #fff;padding:0 0 12px;display:flex;flex-direction:column;align-items:center;transition:transform .2s}
 .mcard:hover{transform:translateY(-6px) rotate(-1deg)}
 .mcard:active{transform:scale(.96)}
@@ -129,6 +130,7 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
   <p class="lead">🔬 Straw, sticks and pebbles. Which house is <b>strong</b>?</p>
   <div class="menu">
     <button class="mcard" data-go="meet"><div class="ic" style="background:#fff3d6"><img src="../IMAGENES/MATERIALS_LAB/fc_straw.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Meet the Materials</div><div class="d">Straw, sticks, pebbles</div></button>
+    <button class="mcard" data-go="build"><div class="ic"><img class="full" src="../IMAGENES/MATERIALS_LAB/origin_icon.jpg" alt=""></div><div class="t">How We Build</div><div class="d">From nature to a house</div></button>
     <button class="mcard" data-go="words"><div class="ic" style="background:#f0e6ff"><img src="../IMAGENES/MATERIALS_LAB/fc_heavy.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Word Cards</div><div class="d">Listen and say</div></button>
     <button class="mcard" data-go="water"><div class="ic" style="background:#dff3ff"><img src="../IMAGENES/MATERIALS_LAB/fc_float_stick.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Float or Sink?</div><div class="d">The water test</div></button>
     <button class="mcard" data-go="wind"><div class="ic"><img class="full" src="../IMAGENES/MATERIALS_LAB/fc_weak_straw.jpg" alt=""></div><div class="t">Wind Test</div><div class="d">Strong or weak?</div></button>
@@ -146,6 +148,20 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
       <div class="say" id="meetSay"></div>
       <div class="facts" id="meetFacts"></div>
       <button class="big orange" id="meetAgain">🔊 Listen again</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE BUILD -->
+<section id="s-build" class="hidden">
+  <p class="lead">Where does it come from? How do we build the house? 🏗️</p>
+  <div class="pick" id="buildPick"></div>
+  <div class="stage hidden" id="buildStage">
+    <div class="frame" id="buildFrame"><img id="buildImg" alt=""></div>
+    <div class="side">
+      <div class="say" id="buildSay"></div>
+      <div class="stepnum" id="buildDots"></div>
+      <button class="big blue" id="buildAgain">🔁 Watch again</button>
     </div>
   </div>
 </section>
@@ -299,6 +315,26 @@ pickCards('meetPick','img',m=>{
 $('meetFacts').onclick=e=>{const b=e.target.closest('.fact');if(b)say(b.dataset.t)};
 $('meetAgain').onclick=()=>meetCur&&say(meetCur.line);
 
+/* ---------- HOW WE BUILD ---------- */
+const BUILD={
+  straw:{gif:'origin_straw.gif',ms:2400,steps:['Wheat grows in a field.','Farmers cut the wheat.','They collect the grain.','The dry stems are straw.','We use straw…','…to build a house.','We cover the frame with straw.','We add more straw…','…and the straw house is ready!']},
+  sticks:{gif:'origin_sticks.gif',ms:2400,steps:['Trees have branches.','Some branches fall to the ground.','We collect the fallen branches.','We build a frame.','We add sticks to make the walls.','We make the roof.','The stick house is ready!']},
+  pebbles:{gif:'origin_pebbles.gif',ms:2400,steps:['There are stones in nature.','We collect pebbles.','We build a base.','We make the walls.','We leave a door.','We add a roof.','We make the house strong.']},
+};
+let bCur=null,bTimers=[];
+function stopBuild(){bTimers.forEach(clearTimeout);bTimers=[];}
+function runBuild(){
+  stopBuild();const B=BUILD[bCur.id];playGif($('buildImg'),B.gif);
+  B.steps.forEach((t,i)=>bTimers.push(setTimeout(()=>{
+    $('buildSay').textContent=t;
+    $('buildDots').innerHTML=B.steps.map((_,j)=>`<span class="${j===i?'on':''}"></span>`).join('');
+    say(t.replace(/…/g,''));
+    if(i===B.steps.length-1)bTimers.push(setTimeout(()=>confetti(40),1200));
+  },i*B.ms+150)));
+}
+pickCards('buildPick','img',m=>{bCur=m;$('buildStage').classList.remove('hidden');runBuild();});
+$('buildAgain').onclick=()=>bCur&&runBuild();
+
 /* ---------- WORD CARDS ---------- */
 $('wgrid').innerHTML=WORDS.map((c,i)=>`<button class="wcard" data-i="${i}"><span class="lab">${c.w.toUpperCase()}</span><img src="${IMG+c.img}" alt="${c.w}"></button>`).join('');
 $('wgrid').onclick=e=>{const b=e.target.closest('.wcard');if(!b)return;
@@ -423,13 +459,14 @@ $('qAgain').onclick=startQuiz;
 let current='menu';
 function resetPick(id,stage){$(id).querySelectorAll('.pcard').forEach(x=>x.classList.remove('on'));$(stage).classList.add('hidden');}
 function go(name){
-  hush();
+  hush();stopBuild();
   document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
   $('s-'+name).classList.remove('hidden');current=name;
   const back=$('backBtn');
   if(name==='menu'){back.textContent='⬅ Home';back.href='../index.html';}
   else{back.textContent='⬅ Back';back.href='#';}
   if(name==='meet')resetPick('meetPick','meetStage');
+  if(name==='build')resetPick('buildPick','buildStage');
   if(name==='water')resetPick('waterPick','waterStage');
   if(name==='wind')resetPick('windPick','windStage');
   if(name==='make'){mk=0;ms=0;showMake(false);}
