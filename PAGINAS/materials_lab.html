@@ -109,6 +109,45 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
 .steptitle{font-size:clamp(24px,calc(4.6*var(--vh)),42px);font-weight:700;color:var(--orange);text-align:center}
 .stepline{font-size:clamp(19px,calc(3.2*var(--vh)),28px);text-align:center;line-height:1.3}
 
+/* predictions */
+.ptable{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(8px,1.4vw,16px);max-width:900px;margin:0 auto;padding:0 3vw;align-items:center}
+.ph{font-size:clamp(17px,2.3vw,28px);font-weight:700;text-align:center;background:#fff;border-radius:20px;padding:8px 10px;box-shadow:0 3px 10px #0001}
+.pmat{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:20px;padding:6px 10px;box-shadow:0 3px 10px #0001;font-weight:700;font-size:clamp(16px,2vw,24px)}
+.pmat img{width:clamp(60px,9vw,110px);height:clamp(48px,7vw,86px);object-fit:contain}
+.pcell{background:#fff;border-radius:20px;padding:8px;box-shadow:0 3px 10px #0001;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ptog{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pt{border-radius:30px;padding:8px 16px;font-size:clamp(16px,2vw,24px);font-weight:700;background:#f3ece2;border:4px solid transparent}
+.pt.on{border-color:var(--orange);background:#fff0d9;transform:scale(1.06)}
+.pres{font-size:clamp(15px,1.8vw,21px);font-weight:700;border-radius:14px;padding:3px 12px}
+.pres.ok{background:#e3f6e3;color:#1f7a2c}.pres.no{background:#ffe9d6;color:#b05a10}
+.mypred{font-size:clamp(18px,2.8vh,26px);font-weight:700;background:#fff0d9;border:3px dashed var(--orange);border-radius:20px;padding:6px 16px}
+/* certificate */
+#cert{position:relative;background:#fff;width:min(94vw,980px);aspect-ratio:1.414;margin:calc(1.5*var(--vh)) auto;border-radius:24px;padding:3.2% 4%;text-align:center;
+  border:14px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ef3d45,#f28b24,#ffd52a,#35b64a,#3488e8,#8d55c7) border-box;box-shadow:0 10px 30px #0002;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#cert .ct{font-size:clamp(26px,4.4vw,52px);font-weight:700;line-height:1}
+#cert .cs{font-size:clamp(16px,2vw,24px);color:#666}
+#cert .cn{font-family:inherit;font-size:clamp(26px,4vw,48px);font-weight:700;text-align:center;border:0;border-bottom:4px dotted #bbb;width:70%;background:transparent;color:var(--blue);outline:none}
+#cert .cfacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#cert .cfacts span{font-size:clamp(14px,1.8vw,22px);font-weight:700;border-radius:14px;padding:4px 12px}
+#cert img{height:32%;width:auto}
+#cert .cf{display:flex;justify-content:space-between;width:100%;font-size:clamp(13px,1.5vw,18px);color:#777}
+#cert .medal{position:absolute;top:4%;right:5%;font-size:clamp(40px,7vw,90px)}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff}
+  body *{visibility:hidden}
+  #cert,#cert *{visibility:visible}
+  html,body{height:auto;overflow:hidden}
+  section{padding:0}
+  #cert{position:fixed;left:0;top:0;width:279mm;height:192mm;aspect-ratio:auto;margin:0;box-shadow:none;border-width:5mm;padding:8mm 12mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cert *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cert .ct{font-size:40pt}#cert .cs{font-size:15pt}#cert .cn{font-size:34pt}
+  #cert .cfacts span{font-size:13pt}#cert .cf{font-size:12pt}#cert .medal{font-size:56pt}
+  #cert img{height:55mm}
+  #cert .cn::placeholder{color:transparent}
+  .confetti,.bubbles{display:none}
+}
+
 /* quiz */
 .stars{text-align:center;font-size:clamp(22px,4vh,36px);letter-spacing:4px;min-height:1.3em}
 .stars .s{opacity:.2;filter:grayscale(1)}.stars .s.on{opacity:1;filter:none}
@@ -132,6 +171,7 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
     <button class="mcard" data-go="meet"><div class="ic" style="background:#fff3d6"><img src="../IMAGENES/MATERIALS_LAB/fc_straw.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Meet the Materials</div><div class="d">Straw, sticks, pebbles</div></button>
     <button class="mcard" data-go="build"><div class="ic"><img class="full" src="../IMAGENES/MATERIALS_LAB/origin_icon.jpg" alt=""></div><div class="t">How We Build</div><div class="d">From nature to a house</div></button>
     <button class="mcard" data-go="words"><div class="ic" style="background:#f0e6ff"><img src="../IMAGENES/MATERIALS_LAB/fc_heavy.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Word Cards</div><div class="d">Listen and say</div></button>
+    <button class="mcard" data-go="pred"><div class="ic" style="background:#fff0d9"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(60px,8vw,100px)">🤔</span></div><div class="t">My Predictions</div><div class="d">What do you think?</div></button>
     <button class="mcard" data-go="water"><div class="ic" style="background:#dff3ff"><img src="../IMAGENES/MATERIALS_LAB/fc_float_stick.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Float or Sink?</div><div class="d">The water test</div></button>
     <button class="mcard" data-go="wind"><div class="ic"><img class="full" src="../IMAGENES/MATERIALS_LAB/fc_weak_straw.jpg" alt=""></div><div class="t">Wind Test</div><div class="d">Strong or weak?</div></button>
     <button class="mcard" data-go="make"><div class="ic" style="background:#fff"><img src="../IMAGENES/MATERIALS_LAB/three_houses.jpg" alt=""></div><div class="t">Colour the Houses</div><div class="d">Colour, glue, stick</div></button>
@@ -172,6 +212,35 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
   <div class="wgrid" id="wgrid"></div>
 </section>
 
+<!-- MY PREDICTIONS -->
+<section id="s-pred" class="hidden">
+  <p class="lead">What do <b>you</b> think? Tap your prediction! 🤔</p>
+  <div class="ptable" id="ptable"></div>
+  <div class="btns">
+    <button class="big blue" data-go="water">💧 Water test</button>
+    <button class="big purple" data-go="wind">💨 Wind test</button>
+    <button class="big orange" id="predReset">🔄 New predictions</button>
+  </div>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="s-cert" class="hidden">
+  <div id="cert">
+    <div class="medal">🏅</div>
+    <div class="cs">Science is Great · Materials Lab</div>
+    <div class="ct" id="certTitle">Little Builder</div>
+    <div class="cs">This certificate is for</div>
+    <input class="cn" id="certName" placeholder="Write your name" maxlength="30" autocomplete="off">
+    <div class="cfacts">
+      <span class="kw-light">Straw is light</span><span class="kw-light">Sticks are light</span><span class="kw-heavy">Pebbles are heavy</span>
+      <span class="kw-float">Straw and sticks float</span><span class="kw-sink">Pebbles sink</span><span class="kw-strong">The pebble house is strong</span>
+    </div>
+    <img src="../IMAGENES/MATERIALS_LAB/three_houses.jpg" alt="">
+    <div class="cf"><span id="certDate"></span><span>⭐ Well done! ⭐</span></div>
+  </div>
+  <div class="btns"><button class="big green" id="certPrint">🖨️ Print</button></div>
+</section>
+
 <!-- FLOAT OR SINK -->
 <section id="s-water" class="hidden">
   <p class="lead">Put it in the water. Will it <b>float</b> or <b>sink</b>? 💧</p>
@@ -180,6 +249,8 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
     <div class="frame" id="waterFrame"><img id="waterImg" alt=""><div class="q" id="waterQ">❓</div></div>
     <div class="side">
       <div class="say" id="waterSay"></div>
+      <div class="mypred hidden" id="waterPred"></div>
+      <button class="big orange hidden" id="waterTest">▶ Test it!</button>
       <div class="choice" id="waterChoice">
         <button class="cbtn" data-a="float"><img src="../IMAGENES/MATERIALS_LAB/fc_float_stick.jpg" alt="">Float ⬆️</button>
         <button class="cbtn" data-a="sink"><img src="../IMAGENES/MATERIALS_LAB/fc_sink.jpg" alt="">Sink ⬇️</button>
@@ -197,6 +268,7 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
     <div class="frame" id="windFrame"><img id="windImg" alt=""></div>
     <div class="side">
       <div class="say" id="windSay"></div>
+      <div class="mypred hidden" id="windPred"></div>
       <button class="big blue" id="huff">💨 Blow!</button>
       <div class="choice hidden" id="windChoice">
         <button class="cbtn" data-a="strong">💪 Strong</button>
@@ -229,7 +301,7 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
     <div class="side">
       <div class="say" id="qSay"></div>
       <div class="choice" id="qChoice"></div>
-      <button class="big green hidden" id="qAgain">🔁 Play again</button>
+      <div class="btns"><button class="big green hidden" id="qAgain">🔁 Play again</button><button class="big orange hidden" id="qCert">🏅 My certificate</button></div>
     </div>
   </div>
 </section>
@@ -300,6 +372,36 @@ function pickCards(boxId,imgKey,onPick,full){
 function markDone(boxId,b){if(!b.querySelector('.done'))b.insertAdjacentHTML('beforeend','<span class="done">✔</span>');
   if($(boxId).querySelectorAll('.done').length===3){setTimeout(()=>{confetti(80);say('Well done! You tested them all!')},2600);}}
 
+const ICON={light:'🪶',heavy:'🏋️',float:'⬆️',sink:'⬇️',strong:'💪',weak:'🥺'};
+/* ---------- PREDICTIONS ---------- */
+const blankP=()=>({straw:{},sticks:{},pebbles:{}});
+let PRED=blankP(),RES=blankP();
+try{const o=JSON.parse(localStorage.getItem('mlab_pred')||'null');if(o&&o.p&&o.r){PRED=o.p;RES=o.r;}}catch(e){}
+function saveP(){try{localStorage.setItem('mlab_pred',JSON.stringify({p:PRED,r:RES}))}catch(e){}}
+const actual=(m,k)=>k==='water'?m.water:m.house;
+function predLine(m,k){const p=PRED[m.id][k];if(!p)return '';const a=actual(m,k);
+  return p===a?`My prediction: <b>${p}</b> ✔ I was right! 🎉`:`My prediction: <b>${p}</b>. Now I know: <b>${a}</b>! 💡`;}
+function renderPred(){
+  let h='<div></div><div class="ph">💧 Float or sink?</div><div class="ph">💨 Strong or weak?</div>';
+  MATS.forEach(m=>{
+    h+=`<div class="pmat"><img src="${IMG+m.img}" alt="">${m.name}</div>`;
+    [['water',['float','sink']],['house',['strong','weak']]].forEach(([k,opts])=>{
+      const p=PRED[m.id][k],r=RES[m.id][k];
+      let res='';if(r){const a=actual(m,k);res=p?(p===a?`<span class="pres ok">✔ Right!</span>`:`<span class="pres no">💡 ${k==='water'?(isPl(m)?'They':'It')+' '+a+(isPl(m)?'':'s'):'It is '+a}</span>`):`<span class="pres ok">${a}</span>`;}
+      h+=`<div class="pcell"><div class="ptog">${opts.map(o=>`<button class="pt ${p===o?'on':''}" data-m="${m.id}" data-k="${k}" data-v="${o}">${ICON[o]} ${o}</button>`).join('')}</div>${res}</div>`;
+    });
+  });
+  $('ptable').innerHTML=h;
+}
+$('ptable').onclick=e=>{const b=e.target.closest('.pt');if(!b)return;const m=MATS.find(x=>x.id===b.dataset.m);
+  PRED[m.id][b.dataset.k]=b.dataset.v;delete RES[m.id][b.dataset.k];saveP();renderPred();
+  say(b.dataset.k==='water'?`I think ${m.name} will ${b.dataset.v}.`:`I think the ${houseName[m.id]} is ${b.dataset.v}.`);};
+$('predReset').onclick=()=>{PRED=blankP();RES=blankP();saveP();renderPred();say('New predictions! What do you think?');};
+
+/* ---------- CERTIFICATE ---------- */
+$('certDate').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+$('certPrint').onclick=()=>{try{window.print()}catch(e){}};
+
 /* ---------- MEET ---------- */
 let meetCur=null;
 pickCards('meetPick','img',m=>{
@@ -349,10 +451,16 @@ pickCards('waterPick','img',(m,b)=>{
   $('waterSay').innerHTML=`${m.name[0].toUpperCase()+m.name.slice(1)}. Will ${isPl(m)?'they':'it'} float or sink?`;
   $('waterChoice').classList.remove('hidden');$('waterChoice').querySelectorAll('.cbtn').forEach(x=>x.classList.remove('right','wrong'));
   $('waterReplay').classList.add('hidden');
-  say(`${m.name}. What do you think? Will ${isPl(m)?'they':'it'} float or sink?`);
+  const p=PRED[m.id].water;
+  $('waterPred').classList.toggle('hidden',!p);$('waterTest').classList.toggle('hidden',!p);$('waterChoice').classList.toggle('hidden',!!p);
+  if(p){$('waterPred').innerHTML=`My prediction: <b>${p}</b> ${ICON[p]}`;say(`${m.name}. You think ${isPl(m)?'they':'it'} will ${p}. Let's test it!`);}
+  else say(`${m.name}. What do you think? Will ${isPl(m)?'they':'it'} float or sink?`);
 });
+$('waterTest').onclick=()=>{if(!wCur)return;$('waterTest').classList.add('hidden');$('waterChoice').classList.remove('hidden');
+  $('waterChoice').querySelector(`[data-a="${PRED[wCur.id].water}"]`).click();};
 $('waterChoice').onclick=e=>{const b=e.target.closest('.cbtn');if(!b||wLock||!wCur)return;
   const m=wCur,ok=b.dataset.a===m.water;
+  if(!PRED[m.id].water)PRED[m.id].water=b.dataset.a;RES[m.id].water=true;saveP();
   b.classList.remove('wrong');void b.offsetWidth;
   if(!ok){b.classList.add('wrong');}
   wLock=true;$('waterChoice').querySelectorAll('.cbtn').forEach(x=>{if(x.dataset.a===m.water)x.classList.add('right')});
@@ -361,6 +469,7 @@ $('waterChoice').onclick=e=>{const b=e.target.closest('.cbtn');if(!b||wLock||!wC
   say(ok?`Yes! Look! ${m.name[0].toUpperCase()+m.name.slice(1)} ${v}!`:`Let's look! ${m.name[0].toUpperCase()+m.name.slice(1)} ${v}!`);
   setTimeout(()=>{$('waterSay').innerHTML=`${ok?'🎉 ':''}${m.name[0].toUpperCase()+m.name.slice(1)} ${isPl(m)?'are':'is'} ${kw(m.w)}.<br>${isPl(m)?'They':'It'} ${kw(m.water,m.water+(isPl(m)?'':'s'))}.`;
     say(`${m.name} ${isPl(m)?'are':'is'} ${m.w}. ${isPl(m)?'They':'It'} ${v}.`);
+    $('waterPred').innerHTML=predLine(m,'water');$('waterPred').classList.remove('hidden');
     if(ok)confetti(30);$('waterReplay').classList.remove('hidden');markDone('waterPick',wBtn);},2400);
 };
 $('waterReplay').onclick=()=>wCur&&playGif($('waterImg'),wCur.water_gif);
@@ -372,7 +481,8 @@ pickCards('windPick','house_img',(m,b)=>{
   $('windImg').src=IMG+m.house_img;$('windSay').innerHTML=`The ${houseName[m.id]}.`;
   $('huff').classList.remove('hidden');$('windChoice').classList.add('hidden');
   $('windChoice').querySelectorAll('.cbtn').forEach(x=>x.classList.remove('right','wrong'));
-  say(`The ${houseName[m.id]}. Press the button. Blow!`);
+  const p=PRED[m.id].house;$('windPred').classList.toggle('hidden',!p);if(p)$('windPred').innerHTML=`My prediction: <b>${p}</b> ${ICON[p]}`;
+  say(`The ${houseName[m.id]}. `+(p?`You think it is ${p}. `:'')+'Press the button. Blow!');
 });
 $('huff').onclick=()=>{if(!hCur)return;const m=hCur;
   windSound(m.id==='straw'?7.5:5.2);setTimeout(()=>say('Whoosh! The wind blows!'),300);
@@ -385,6 +495,7 @@ $('windChoice').onclick=e=>{const b=e.target.closest('.cbtn');if(!b||hLock||!hCu
   hLock=true;b.classList.add('right');
   $('windSay').innerHTML=`The ${houseName[m.id]} is ${kw(m.house)}!`;
   say(`Yes! The ${houseName[m.id]} is ${m.house}!`+(m.house==='strong'?' Pebbles are heavy.':''));
+  RES[m.id].house=true;saveP();if(PRED[m.id].house){$('windPred').innerHTML=predLine(m,'house');$('windPred').classList.remove('hidden');}
   confetti(m.house==='strong'?80:30);markDone('windPick',hBtn);
 };
 
@@ -434,13 +545,12 @@ MATS.forEach(m=>{const N=m.name[0].toUpperCase()+m.name.slice(1),be=isPl(m)?'are
   QS.push({img:m.img,q:`${N}. Float or sink?`,opts:['float','sink'],a:m.water,ok:`${N} ${m.water}${isPl(m)?'':'s'}!`});
   QS.push({img:m.house_img,q:`The ${houseName[m.id]}. Strong or weak?`,opts:['strong','weak'],a:m.house,ok:`The ${houseName[m.id]} is ${m.house}!`});
 });
-const ICON={light:'🪶',heavy:'🏋️',float:'⬆️',sink:'⬇️',strong:'💪',weak:'🥺'};
 let qList=[],qi=0,qScore=0,qLock=false,qMiss=false;
-function startQuiz(){qList=shuffle(QS);qi=0;qScore=0;$('qAgain').classList.add('hidden');showQ();}
+function startQuiz(){qList=shuffle(QS);qi=0;qScore=0;$('qAgain').classList.add('hidden');$('qCert').classList.add('hidden');showQ();}
 function showQ(){
   $('qStars').innerHTML=qList.map((_,i)=>`<span class="s ${i<qScore?'on':''}">⭐</span>`).join('');
   if(qi>=qList.length){$('qSay').textContent='🎉 Super! You know it all!';$('qChoice').innerHTML='';$('qImg').src=IMG+'three_houses.jpg';
-    $('qAgain').classList.remove('hidden');confetti(100);say('Super! You know it all!');return;}
+    $('qAgain').classList.remove('hidden');$('qCert').classList.remove('hidden');confetti(100);say('Super! You know it all!');return;}
   const Q=qList[qi];qLock=false;qMiss=false;
   $('qImg').src=IMG+Q.img;$('qSay').textContent=Q.q;
   $('qChoice').innerHTML=Q.opts.map(o=>`<button class="cbtn" data-a="${o}"><span style="font-size:1.3em">${ICON[o]}</span>${o}</button>`).join('');
@@ -454,6 +564,7 @@ $('qChoice').onclick=e=>{const b=e.target.closest('.cbtn');if(!b||qLock)return;c
   confetti(20);setTimeout(()=>{qi++;showQ()},2300);
 };
 $('qAgain').onclick=startQuiz;
+$('qCert').onclick=()=>{go('cert');say('Well done, little builder! Write your name.');setTimeout(()=>$('certName').focus(),300);};
 
 /* ---------- navigation ---------- */
 let current='menu';
@@ -471,6 +582,7 @@ function go(name){
   if(name==='wind')resetPick('windPick','windStage');
   if(name==='make'){mk=0;ms=0;showMake(false);}
   if(name==='quiz')startQuiz();
+  if(name==='pred')renderPred();
   scrollTo(0,0);
 }
 $('backBtn').addEventListener('click',e=>{if(current!=='menu'){e.preventDefault();go('menu');}});
