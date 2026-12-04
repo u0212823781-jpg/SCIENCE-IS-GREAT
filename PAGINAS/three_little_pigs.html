@@ -1,0 +1,428 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Three Little Pigs – Science is Great</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ef3d45;--yellow:#ffd52a;--blue:#3488e8;--orange:#f28b24;--green:#35b64a;--purple:#8d55c7;--pink:#ff6fa3;--brown:#8a4b25;--ink:#202020;--vh:1vh}
+@supports(height:1dvh){:root{--vh:1dvh}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Fredoka,"Arial Rounded MT Bold",Arial,sans-serif;color:var(--ink);background:#fff6e8;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font-family:inherit;color:inherit;border:0;cursor:pointer;background:none}
+img{-webkit-user-drag:none}
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;bottom:-120px;border-radius:50%;opacity:.14;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(calc(-120*var(--vh) - 200px))}}
+.top{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 14px 0}
+.pill{background:#fff;border-radius:50px;padding:10px 20px;font-size:clamp(18px,2.6vh,24px);font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 4px 12px #0002;white-space:nowrap}
+.pill:active{transform:scale(.95)}
+.top h1{flex:1;text-align:center;margin:0;font-size:clamp(30px,calc(7*var(--vh)),64px);line-height:1}
+h1 span{display:inline-block;-webkit-text-stroke:3px #fff;paint-order:stroke;text-shadow:0 4px 0 #0001}
+h1 .wd{white-space:nowrap;-webkit-text-stroke:0;text-shadow:none}
+.c0{color:var(--red)}.c1{color:var(--orange)}.c2{color:var(--yellow)}.c3{color:var(--green)}.c4{color:var(--blue)}.c5{color:var(--purple)}
+h1 .sp{width:.3em}
+.spacer{width:110px}
+.hidden{display:none!important}
+section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
+.lead{text-align:center;font-size:clamp(20px,calc(3.6*var(--vh)),32px);color:#755;margin:calc(1.2*var(--vh)) 10px calc(1.6*var(--vh))}
+.lead b{color:var(--ink)}
+
+/* menu: 3 x 2 */
+.menu{display:grid;grid-template-columns:repeat(3,clamp(150px,19vw,240px));justify-content:center;gap:clamp(14px,2.4vw,30px);padding:calc(1*var(--vh)) 3vw calc(3*var(--vh))}
+@media (max-width:560px){.menu{grid-template-columns:repeat(2,44vw)}}
+.mcard{background:#fff;border-radius:30px;box-shadow:0 8px 24px #0002;border:6px solid #fff;padding:0 0 12px;display:flex;flex-direction:column;align-items:center;transition:transform .2s}
+.mcard:hover{transform:translateY(-6px) rotate(-1deg)}
+.mcard:active{transform:scale(.96)}
+.mcard .ic{width:100%;aspect-ratio:1.15;border-radius:24px;overflow:hidden;position:relative}
+.mcard .ic img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.mcard .ic img.full{inset:0;width:100%;height:100%;object-fit:cover}
+.mcard .t{font-size:clamp(19px,2.1vw,28px);font-weight:700;margin-top:8px;text-align:center;line-height:1.1}
+.mcard .d{font-size:clamp(14px,1.3vw,18px);color:#778;text-align:center;padding:2px 8px 0}
+
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:calc(1.5*var(--vh)) 0}
+.big{border-radius:50px;padding:12px 26px;font-size:clamp(18px,calc(3.2*var(--vh)),28px);font-weight:700;color:#fff;box-shadow:0 6px 0 #0003;transition:transform .1s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}
+.big.blue{background:var(--blue)}.big.pink{background:var(--pink)}.big.green{background:var(--green)}.big.orange{background:var(--orange)}.big.purple{background:var(--purple)}.big.red{background:var(--red)}
+.big[disabled]{opacity:.35;pointer-events:none}
+
+/* material picker (3 equal cards) */
+.pick{display:grid;grid-template-columns:repeat(3,clamp(110px,20vw,230px));justify-content:center;gap:clamp(10px,2vw,26px);padding:0 3vw}
+.pcard{background:#fff;border-radius:26px;border:6px solid #fff;box-shadow:0 6px 18px #0002;padding:0 0 10px;transition:transform .2s;position:relative}
+.pcard:active{transform:scale(.96)}
+.pcard.on{border-color:var(--orange);background:#fff3df}
+.pcard .im{aspect-ratio:1.2;border-radius:20px;overflow:hidden;background:#fff;display:grid;place-items:center}
+.pcard .im img{width:92%;height:92%;object-fit:contain}
+.pcard .im img.full{width:100%;height:100%;object-fit:cover}
+.pcard .nm{font-size:clamp(18px,2.2vw,30px);font-weight:700;text-align:center;margin-top:6px}
+.pcard .done{position:absolute;top:-12px;right:-12px;background:var(--green);color:#fff;border-radius:30px;padding:3px 12px;font-size:clamp(14px,1.5vw,20px);font-weight:700;box-shadow:0 3px 8px #0003}
+
+/* stage (shared big view) */
+.stage{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(14px,3vw,40px);padding:calc(1.5*var(--vh)) 3vw 0}
+.frame{background:#fff;border-radius:28px;box-shadow:0 8px 24px #0002;border:6px solid #fff;overflow:hidden;width:min(86vw,calc(56*var(--vh)));aspect-ratio:1;display:grid;place-items:center;position:relative}
+.frame img{width:100%;height:100%;object-fit:contain}
+.frame .q{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(80px,14vh,150px);background:#fff}
+.side{display:flex;flex-direction:column;align-items:center;gap:calc(1.6*var(--vh));max-width:min(90vw,460px)}
+.say{font-size:clamp(22px,calc(4.2*var(--vh)),40px);font-weight:700;text-align:center;line-height:1.2}
+.say .k{display:inline-block;padding:0 12px;border-radius:14px}
+.choice{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.cbtn{border-radius:26px;padding:12px 22px;font-size:clamp(22px,calc(4*var(--vh)),38px);font-weight:700;box-shadow:0 6px 0 #0002;background:#fff;border:5px solid #fff;min-width:clamp(140px,16vw,200px);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .1s}
+.cbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0002}
+.cbtn img{height:clamp(60px,10vh,100px);width:auto;border-radius:14px}
+.cbtn.right{border-color:var(--green);background:#e5f8e3;animation:pop .5s}
+.cbtn.wrong{animation:no .4s}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes no{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+/* key colours for words */
+.kw-light{background:#e3f0ff;color:#1c5fae}.kw-heavy{background:#ece6e0;color:#5a4636}
+.kw-float{background:#dff6ff;color:#0b7aa0}.kw-sink{background:#e4e4f2;color:#3c3c8a}
+.kw-weak{background:#ffe3e3;color:#c02626}.kw-strong{background:#e3f6e3;color:#1f7a2c}
+
+/* meet the materials */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(90vw,540px)}
+.fact{background:#fff;border-radius:22px;box-shadow:0 4px 14px #0002;padding:8px 6px 10px;text-align:center;border:4px solid #fff}
+.fact img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:16px}
+.fact .w{font-size:clamp(18px,2.4vw,28px);font-weight:700;margin-top:4px;border-radius:12px}
+.fact:active{transform:scale(.96)}
+
+/* word cards 3x3 */
+.wgrid{display:grid;grid-template-columns:repeat(3,clamp(100px,18vw,220px));justify-content:center;gap:clamp(10px,1.8vw,22px);padding:0 3vw}
+.wcard{background:#fff;border-radius:24px;box-shadow:0 6px 18px #0002;border:5px solid #fff;padding:6px 6px 10px;transition:transform .2s}
+.wcard:active{transform:scale(.95)}
+.wcard.on{border-color:var(--orange);animation:pop .5s}
+.wcard .lab{display:inline-block;font-size:clamp(16px,2.2vw,28px);font-weight:700;letter-spacing:.04em;padding:2px 14px;border-radius:14px;margin-bottom:6px;background:#fdebd0;color:#6b3a12;border:2px solid #b06a2c}
+.wcard img{width:100%;aspect-ratio:1.25;object-fit:contain;border-radius:14px;background:#fff}
+
+/* make the houses */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:calc(1.2*var(--vh))}
+.tab{background:#fff;border-radius:50px;padding:9px 20px;font-size:clamp(16px,2.6vh,23px);font-weight:700;box-shadow:0 4px 12px #0002;border:4px solid #fff;display:flex;align-items:center;gap:8px}
+.tab img{height:1.6em;width:auto}
+.tab.on{border-color:var(--orange);background:#fff0d9}
+.stepnum{display:flex;gap:10px;justify-content:center}
+.stepnum span{width:16px;height:16px;border-radius:50%;background:#e5d8c8}
+.stepnum span.on{background:var(--orange);transform:scale(1.25)}
+.frame.wide{width:min(92vw,calc(78*var(--vh)));aspect-ratio:1.5}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sw{display:flex;align-items:center;gap:8px;background:#fff;border-radius:30px;padding:6px 14px 6px 6px;box-shadow:0 3px 10px #0002;font-size:clamp(17px,2.4vh,24px);font-weight:700}
+.sw i{width:34px;height:34px;border-radius:50%;display:block;border:3px solid #0002}
+.steptitle{font-size:clamp(24px,calc(4.6*var(--vh)),42px);font-weight:700;color:var(--orange);text-align:center}
+.stepline{font-size:clamp(19px,calc(3.2*var(--vh)),28px);text-align:center;line-height:1.3}
+
+/* quiz */
+.stars{text-align:center;font-size:clamp(22px,4vh,36px);letter-spacing:4px;min-height:1.3em}
+.stars .s{opacity:.2;filter:grayscale(1)}.stars .s.on{opacity:1;filter:none}
+
+.confetti{position:fixed;top:-20px;width:12px;height:16px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(calc(110*var(--vh))) rotate(720deg)}}
+@media (max-width:560px){.spacer{display:none}.pill{padding:8px 14px}.top h1{font-size:30px}}
+</style></head><body>
+<div class="bubbles" id="bubbles"></div>
+
+<div class="top">
+  <a class="pill" id="backBtn" href="../index.html">⬅ Home</a>
+  <h1 id="title">The Three Little Pigs</h1>
+  <div class="spacer"></div>
+</div>
+
+<!-- MENU -->
+<section id="s-menu">
+  <p class="lead">🐷🐷🐷 Straw, sticks and pebbles. Which house is <b>strong</b>?</p>
+  <div class="menu">
+    <button class="mcard" data-go="meet"><div class="ic" style="background:#fff3d6"><img src="../IMAGENES/PIGS/fc_straw.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Meet the Materials</div><div class="d">Straw, sticks, pebbles</div></button>
+    <button class="mcard" data-go="words"><div class="ic" style="background:#f0e6ff"><img src="../IMAGENES/PIGS/fc_heavy.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Word Cards</div><div class="d">Listen and say</div></button>
+    <button class="mcard" data-go="water"><div class="ic" style="background:#dff3ff"><img src="../IMAGENES/PIGS/fc_float_stick.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Float or Sink?</div><div class="d">The water test</div></button>
+    <button class="mcard" data-go="wind"><div class="ic"><img class="full" src="../IMAGENES/PIGS/fc_weak_straw.jpg" alt=""></div><div class="t">Huff and Puff!</div><div class="d">The wind test</div></button>
+    <button class="mcard" data-go="make"><div class="ic" style="background:#fff"><img src="../IMAGENES/PIGS/three_houses.jpg" alt=""></div><div class="t">Make the Houses</div><div class="d">Colour, glue, stick</div></button>
+    <button class="mcard" data-go="quiz"><div class="ic" style="background:#ffe3ec"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(60px,8vw,100px)">⭐</span></div><div class="t">Quiz</div><div class="d">Light or heavy?</div></button>
+  </div>
+</section>
+
+<!-- MEET THE MATERIALS -->
+<section id="s-meet" class="hidden">
+  <p class="lead">Tap a material. <b>Touch</b> the real one too! ✋</p>
+  <div class="pick" id="meetPick"></div>
+  <div class="stage hidden" id="meetStage">
+    <div class="side">
+      <div class="say" id="meetSay"></div>
+      <div class="facts" id="meetFacts"></div>
+      <button class="big orange" id="meetAgain">🔊 Listen again</button>
+    </div>
+  </div>
+</section>
+
+<!-- WORD CARDS -->
+<section id="s-words" class="hidden">
+  <p class="lead">Tap a card. Listen and say! 🔊</p>
+  <div class="wgrid" id="wgrid"></div>
+</section>
+
+<!-- FLOAT OR SINK -->
+<section id="s-water" class="hidden">
+  <p class="lead">Put it in the water. Will it <b>float</b> or <b>sink</b>? 💧</p>
+  <div class="pick" id="waterPick"></div>
+  <div class="stage hidden" id="waterStage">
+    <div class="frame" id="waterFrame"><img id="waterImg" alt=""><div class="q" id="waterQ">❓</div></div>
+    <div class="side">
+      <div class="say" id="waterSay"></div>
+      <div class="choice" id="waterChoice">
+        <button class="cbtn" data-a="float"><img src="../IMAGENES/PIGS/fc_float_stick.jpg" alt="">Float ⬆️</button>
+        <button class="cbtn" data-a="sink"><img src="../IMAGENES/PIGS/fc_sink.jpg" alt="">Sink ⬇️</button>
+      </div>
+      <button class="big blue hidden" id="waterReplay">🔁 Watch again</button>
+    </div>
+  </div>
+</section>
+
+<!-- HUFF AND PUFF -->
+<section id="s-wind" class="hidden">
+  <p class="lead">The wolf blows! 🐺💨 Is the house <b>strong</b> or <b>weak</b>?</p>
+  <div class="pick" id="windPick"></div>
+  <div class="stage hidden" id="windStage">
+    <div class="frame" id="windFrame"><img id="windImg" alt=""></div>
+    <div class="side">
+      <div class="say" id="windSay"></div>
+      <button class="big red" id="huff">🐺💨 Huff and puff!</button>
+      <div class="choice hidden" id="windChoice">
+        <button class="cbtn" data-a="strong">💪 Strong</button>
+        <button class="cbtn" data-a="weak">🥺 Weak</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAKE THE HOUSES -->
+<section id="s-make" class="hidden">
+  <div class="tabs" id="makeTabs" style="margin-top:calc(1.5*var(--vh))"></div>
+  <div class="steptitle" id="mkTitle"></div>
+  <div class="stage" style="padding-top:calc(.8*var(--vh))">
+    <div class="frame" id="mkFrame"><img id="mkImg" alt=""></div>
+    <div class="side">
+      <div class="stepline" id="mkLine"></div>
+      <div class="swatches" id="mkSw"></div>
+      <div class="stepnum" id="mkDots"></div>
+      <div class="btns"><button class="big blue" id="mkPrev">⬅</button><button class="big orange" id="mkSay">🔊</button><button class="big green" id="mkNext">Next ➡</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="s-quiz" class="hidden">
+  <div class="stars" id="qStars"></div>
+  <div class="stage">
+    <div class="frame" id="qFrame"><img id="qImg" alt=""></div>
+    <div class="side">
+      <div class="say" id="qSay"></div>
+      <div class="choice" id="qChoice"></div>
+      <button class="big green hidden" id="qAgain">🔁 Play again</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const IMG='../IMAGENES/PIGS/';
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(voice)u.voice=voice;u.rate=.85;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+function confetti(n=60){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cols=['#ef3d45','#ffd52a','#3488e8','#f28b24','#35b64a','#8d55c7','#ff6fa3'];
+  for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';
+    c.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%7]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s;border-radius:${Math.random()<.5?'50%':'3px'}`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+}
+/* restart a GIF from the first frame */
+function playGif(img,src){img.src=IMG+src+'?t='+Date.now();}
+const kw=(w,t)=>`<span class="k kw-${w}">${t||w}</span>`;
+
+const h=$('title');let li=0;h.innerHTML=h.textContent.split(' ').map(w=>`<span class="wd">${[...w].map(ch=>`<span class="c${(li++)%6}">${ch}</span>`).join('')}</span>`).join(' ');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const cols=['#ef3d45','#ffd52a','#3488e8','#f28b24','#35b64a','#8d55c7'],box=$('bubbles');
+  for(let i=0;i<12;i++){const b=document.createElement('div');b.className='bubble';const s=30+Math.random()*90;
+    b.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s}px;background:${cols[i%6]};animation-duration:${14+Math.random()*16}s;animation-delay:${-Math.random()*25}s`;
+    box.appendChild(b);}
+}
+
+/* ---------- DATA ---------- */
+const MATS=[
+  {id:'straw',  name:'straw',  img:'fc_straw.jpg',  w:'light', water:'float', house:'weak',  water_gif:'water_straw.gif',  wind_gif:'wind_straw.gif',  house_img:'straw_house.jpg', wind_card:'fc_weak_straw.jpg',  water_card:'fc_float_straw.jpg',
+   line:'This is straw. Straw is light. It floats. The straw house is weak.'},
+  {id:'sticks', name:'sticks', img:'fc_sticks.jpg', w:'light', water:'float', house:'weak',  water_gif:'water_stick.gif',  wind_gif:'wind_stick.gif',  house_img:'stick_house.jpg', wind_card:'fc_weak_sticks.jpg', water_card:'fc_float_stick.jpg',
+   line:'These are sticks. Sticks are light. They float. The stick house is weak.'},
+  {id:'pebbles',name:'pebbles',img:'fc_pebbles.jpg',w:'heavy', water:'sink',  house:'strong',water_gif:'water_pebble.gif', wind_gif:'wind_pebble.gif', house_img:'pebble_house.jpg',wind_card:'fc_strong.jpg',      water_card:'fc_sink.jpg',
+   line:'These are pebbles. Pebbles are heavy. They sink. The pebble house is strong.'},
+];
+const houseName={straw:'straw house',sticks:'stick house',pebbles:'pebble house'};
+const isPl=m=>m.id!=='straw';
+const WORDS=[
+  {w:'straw',img:'fc_straw.jpg'},{w:'sticks',img:'fc_sticks.jpg'},{w:'pebbles',img:'fc_pebbles.jpg'},
+  {w:'light',img:'fc_light.jpg'},{w:'heavy',img:'fc_heavy.jpg'},{w:'float',img:'fc_float_straw.jpg'},
+  {w:'sink',img:'fc_sink.jpg'},{w:'weak',img:'fc_weak_sticks.jpg'},{w:'strong',img:'fc_strong.jpg'},
+];
+
+function pickCards(boxId,imgKey,onPick,full){
+  $(boxId).innerHTML=MATS.map((m,i)=>`<button class="pcard" data-i="${i}"><div class="im"><img ${full?'class="full"':''} src="${IMG+m[imgKey]}" alt="${m.name}"></div><div class="nm">${imgKey==='house_img'?houseName[m.id]:m.name}</div></button>`).join('');
+  $(boxId).onclick=e=>{const b=e.target.closest('.pcard');if(!b)return;
+    $(boxId).querySelectorAll('.pcard').forEach(x=>x.classList.toggle('on',x===b));onPick(MATS[b.dataset.i],b);};
+}
+function markDone(boxId,b){if(!b.querySelector('.done'))b.insertAdjacentHTML('beforeend','<span class="done">✔</span>');
+  if($(boxId).querySelectorAll('.done').length===3){setTimeout(()=>{confetti(80);say('Well done! You tested them all!')},2600);}}
+
+/* ---------- MEET ---------- */
+let meetCur=null;
+pickCards('meetPick','img',m=>{
+  meetCur=m;$('meetStage').classList.remove('hidden');
+  $('meetSay').innerHTML=`${m.name[0].toUpperCase()+m.name.slice(1)} ${isPl(m)?'are':'is'} ${kw(m.w)}.`;
+  $('meetFacts').innerHTML=[
+    {img:m.w==='light'?'fc_light.jpg':'fc_heavy.jpg',w:m.w,t:`${m.name[0].toUpperCase()+m.name.slice(1)} ${isPl(m)?'are':'is'} ${m.w}.`},
+    {img:m.water_card,w:m.water,t:`${isPl(m)?'They':'It'} ${m.water}${isPl(m)?'':'s'}.`},
+    {img:m.wind_card,w:m.house,t:`The ${houseName[m.id]} is ${m.house}.`}
+  ].map(f=>`<button class="fact" data-t="${f.t}"><img src="${IMG+f.img}" alt=""><div class="w kw-${f.w}">${f.w}</div></button>`).join('');
+  say(m.line);
+});
+$('meetFacts').onclick=e=>{const b=e.target.closest('.fact');if(b)say(b.dataset.t)};
+$('meetAgain').onclick=()=>meetCur&&say(meetCur.line);
+
+/* ---------- WORD CARDS ---------- */
+$('wgrid').innerHTML=WORDS.map((c,i)=>`<button class="wcard" data-i="${i}"><span class="lab">${c.w.toUpperCase()}</span><img src="${IMG+c.img}" alt="${c.w}"></button>`).join('');
+$('wgrid').onclick=e=>{const b=e.target.closest('.wcard');if(!b)return;
+  $('wgrid').querySelectorAll('.wcard').forEach(x=>x.classList.remove('on'));void b.offsetWidth;b.classList.add('on');say(WORDS[b.dataset.i].w)};
+
+/* ---------- FLOAT OR SINK ---------- */
+let wCur=null,wBtn=null,wLock=false;
+pickCards('waterPick','img',(m,b)=>{
+  wCur=m;wBtn=b;wLock=false;$('waterStage').classList.remove('hidden');
+  $('waterImg').removeAttribute('src');$('waterQ').classList.remove('hidden');
+  $('waterQ').innerHTML=`<img src="${IMG+m.img}" alt="" style="width:70%;height:70%;object-fit:contain">`;
+  $('waterSay').innerHTML=`${m.name[0].toUpperCase()+m.name.slice(1)}. Will ${isPl(m)?'they':'it'} float or sink?`;
+  $('waterChoice').classList.remove('hidden');$('waterChoice').querySelectorAll('.cbtn').forEach(x=>x.classList.remove('right','wrong'));
+  $('waterReplay').classList.add('hidden');
+  say(`${m.name}. What do you think? Will ${isPl(m)?'they':'it'} float or sink?`);
+});
+$('waterChoice').onclick=e=>{const b=e.target.closest('.cbtn');if(!b||wLock||!wCur)return;
+  const m=wCur,ok=b.dataset.a===m.water;
+  b.classList.remove('wrong');void b.offsetWidth;
+  if(!ok){b.classList.add('wrong');}
+  wLock=true;$('waterChoice').querySelectorAll('.cbtn').forEach(x=>{if(x.dataset.a===m.water)x.classList.add('right')});
+  $('waterQ').classList.add('hidden');playGif($('waterImg'),m.water_gif);
+  const v=`${m.water}${isPl(m)?'':'s'}`;
+  say(ok?`Yes! Look! ${m.name[0].toUpperCase()+m.name.slice(1)} ${v}!`:`Let's look! ${m.name[0].toUpperCase()+m.name.slice(1)} ${v}!`);
+  setTimeout(()=>{$('waterSay').innerHTML=`${ok?'🎉 ':''}${m.name[0].toUpperCase()+m.name.slice(1)} ${isPl(m)?'are':'is'} ${kw(m.w)}.<br>${isPl(m)?'They':'It'} ${kw(m.water,m.water+(isPl(m)?'':'s'))}.`;
+    say(`${m.name} ${isPl(m)?'are':'is'} ${m.w}. ${isPl(m)?'They':'It'} ${v}.`);
+    if(ok)confetti(30);$('waterReplay').classList.remove('hidden');markDone('waterPick',wBtn);},2400);
+};
+$('waterReplay').onclick=()=>wCur&&playGif($('waterImg'),wCur.water_gif);
+
+/* ---------- HUFF AND PUFF ---------- */
+let hCur=null,hBtn=null,hLock=false;
+pickCards('windPick','house_img',(m,b)=>{
+  hCur=m;hBtn=b;hLock=false;$('windStage').classList.remove('hidden');
+  $('windImg').src=IMG+m.house_img;$('windSay').innerHTML=`The ${houseName[m.id]}.`;
+  $('huff').classList.remove('hidden');$('windChoice').classList.add('hidden');
+  $('windChoice').querySelectorAll('.cbtn').forEach(x=>x.classList.remove('right','wrong'));
+  say(`The ${houseName[m.id]}. Press the button. Huff and puff!`);
+});
+$('huff').onclick=()=>{if(!hCur)return;const m=hCur;
+  say("I'll huff, and I'll puff, and I'll blow your house down!");
+  playGif($('windImg'),m.wind_gif);$('huff').classList.add('hidden');
+  setTimeout(()=>{$('windSay').innerHTML=`Is the ${houseName[m.id]} strong or weak?`;$('windChoice').classList.remove('hidden');hLock=false;
+    say(`Is the ${houseName[m.id]} strong or weak?`)},4200);
+};
+$('windChoice').onclick=e=>{const b=e.target.closest('.cbtn');if(!b||hLock||!hCur)return;const m=hCur;
+  if(b.dataset.a!==m.house){b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');say('Look again!');return;}
+  hLock=true;b.classList.add('right');
+  $('windSay').innerHTML=`The ${houseName[m.id]} is ${kw(m.house)}!`;
+  say(`Yes! The ${houseName[m.id]} is ${m.house}!`+(m.house==='strong'?' Pebbles are heavy.':''));
+  confetti(m.house==='strong'?80:30);markDone('windPick',hBtn);
+};
+
+/* ---------- MAKE THE HOUSES ---------- */
+const COL={yellow:'#ffd52a',blue:'#3fa9f5',red:'#ef3d45','dark brown':'#6b3412',brown:'#8a4b25'};
+const MAKE=[
+  {tab:'Straw house',icon:'straw_house.jpg',steps:[
+    {t:'1. Colour',img:'colour_straw_house.gif',line:'Colour the house yellow, the windows blue and the door red.',sw:['yellow','blue','red']},
+    {t:'2. Glue and stick',img:'tut_stick_straw.gif',line:'Put glue on the house. Stick the straw on the roof and the walls. Do not cover the windows and the door.'},
+    {t:'Finished!',img:'steps_straw_house.jpg',wide:true,line:'My straw house! Straw is light. The straw house is weak.',end:true}]},
+  {tab:'Stick house',icon:'stick_house.jpg',steps:[
+    {t:'1. Colour',img:'colour_stick_house.gif',line:'Colour the walls and the roof dark brown. Colour the door and the steps yellow. Colour the window blue.',sw:['dark brown','yellow','blue']},
+    {t:'2. Colour the sticks',img:'colour_the_sticks.jpg',line:'Colour the wooden sticks brown.',sw:['brown']},
+    {t:'3. Glue and stick',img:'tut_stick_sticks.gif',line:'Put glue on the edges. Stick the sticks on the roof and on the corners of the house.'},
+    {t:'Finished!',img:'steps_stick_house.jpg',wide:true,line:'My stick house! Sticks are light. The stick house is weak.',end:true}]},
+  {tab:'Pebble house',icon:'pebble_house.jpg',steps:[
+    {t:'1. Colour',img:'colour_pebble_house.gif',line:'Colour the bricks and the chimney red, the windows blue and the door yellow.',sw:['red','blue','yellow']},
+    {t:'2. Glue and stick',img:'tut_stick_pebbles.gif',line:'Put a little glue. Stick white and grey pebbles on the house. Put two on the chimney.'},
+    {t:'Finished!',img:'steps_pebble_house.jpg',wide:true,line:'My pebble house! Pebbles are heavy. The pebble house is strong.',end:true}]},
+  {tab:'My worksheet',icon:'three_houses.jpg',steps:[
+    {t:'3 types of houses',img:'three_houses.jpg',wide:true,line:'A yellow straw house, a brown stick house and a red pebble house. Well done!',end:true}]},
+];
+let mk=0,ms=0;
+$('makeTabs').innerHTML=MAKE.map((h,i)=>`<button class="tab" data-i="${i}"><img src="${IMG+h.icon}" alt="">${h.tab}</button>`).join('');
+$('makeTabs').onclick=e=>{const b=e.target.closest('.tab');if(b){mk=+b.dataset.i;ms=0;showMake(true)}};
+function showMake(speak){
+  const H=MAKE[mk],S=H.steps[ms];
+  $('makeTabs').querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===mk));
+  $('mkTitle').textContent=(H.tab==='My worksheet'?'':H.tab+' · ')+S.t;
+  $('mkFrame').classList.toggle('wide',!!S.wide);
+  if(/\.gif$/.test(S.img))playGif($('mkImg'),S.img);else $('mkImg').src=IMG+S.img;
+  $('mkLine').textContent=S.line;
+  $('mkSw').innerHTML=(S.sw||[]).map(c=>`<span class="sw"><i style="background:${COL[c]}"></i>${c}</span>`).join('');
+  $('mkDots').innerHTML=H.steps.length>1?H.steps.map((_,i)=>`<span class="${i===ms?'on':''}"></span>`).join(''):'';
+  $('mkPrev').disabled=ms===0;$('mkNext').disabled=ms===H.steps.length-1;
+  if(speak)say(S.line);
+  if(S.end&&speak)confetti(40);
+}
+$('mkPrev').onclick=()=>{if(ms>0){ms--;showMake(true)}};
+$('mkNext').onclick=()=>{if(ms<MAKE[mk].steps.length-1){ms++;showMake(true)}};
+$('mkSay').onclick=()=>say(MAKE[mk].steps[ms].line);
+
+/* ---------- QUIZ ---------- */
+const QS=[];
+MATS.forEach(m=>{const N=m.name[0].toUpperCase()+m.name.slice(1),be=isPl(m)?'are':'is';
+  QS.push({img:m.img,q:`${N}. Light or heavy?`,opts:['light','heavy'],a:m.w,ok:`${N} ${be} ${m.w}!`});
+  QS.push({img:m.img,q:`${N}. Float or sink?`,opts:['float','sink'],a:m.water,ok:`${N} ${m.water}${isPl(m)?'':'s'}!`});
+  QS.push({img:m.house_img,q:`The ${houseName[m.id]}. Strong or weak?`,opts:['strong','weak'],a:m.house,ok:`The ${houseName[m.id]} is ${m.house}!`});
+});
+const ICON={light:'🪶',heavy:'🏋️',float:'⬆️',sink:'⬇️',strong:'💪',weak:'🥺'};
+let qList=[],qi=0,qScore=0,qLock=false,qMiss=false;
+function startQuiz(){qList=shuffle(QS);qi=0;qScore=0;$('qAgain').classList.add('hidden');showQ();}
+function showQ(){
+  $('qStars').innerHTML=qList.map((_,i)=>`<span class="s ${i<qScore?'on':''}">⭐</span>`).join('');
+  if(qi>=qList.length){$('qSay').textContent='🎉 Super! You know it all!';$('qChoice').innerHTML='';$('qImg').src=IMG+'three_houses.jpg';
+    $('qAgain').classList.remove('hidden');confetti(100);say('Super! You know it all!');return;}
+  const Q=qList[qi];qLock=false;qMiss=false;
+  $('qImg').src=IMG+Q.img;$('qSay').textContent=Q.q;
+  $('qChoice').innerHTML=Q.opts.map(o=>`<button class="cbtn" data-a="${o}"><span style="font-size:1.3em">${ICON[o]}</span>${o}</button>`).join('');
+  say(Q.q);
+}
+$('qChoice').onclick=e=>{const b=e.target.closest('.cbtn');if(!b||qLock)return;const Q=qList[qi];
+  if(b.dataset.a!==Q.a){b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');qMiss=true;say('Try again!');return;}
+  qLock=true;b.classList.add('right');$('qSay').innerHTML=Q.ok.replace(new RegExp(Q.a+'s?'),x=>kw(Q.a,x));say(Q.ok);
+  if(!qMiss)qScore++;
+  $('qStars').innerHTML=qList.map((_,i)=>`<span class="s ${i<qScore?'on':''}">⭐</span>`).join('');
+  confetti(20);setTimeout(()=>{qi++;showQ()},2300);
+};
+$('qAgain').onclick=startQuiz;
+
+/* ---------- navigation ---------- */
+let current='menu';
+function resetPick(id,stage){$(id).querySelectorAll('.pcard').forEach(x=>x.classList.remove('on'));$(stage).classList.add('hidden');}
+function go(name){
+  hush();
+  document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+  $('s-'+name).classList.remove('hidden');current=name;
+  const back=$('backBtn');
+  if(name==='menu'){back.textContent='⬅ Home';back.href='../index.html';}
+  else{back.textContent='⬅ Back';back.href='#';}
+  if(name==='meet')resetPick('meetPick','meetStage');
+  if(name==='water')resetPick('waterPick','waterStage');
+  if(name==='wind')resetPick('windPick','windStage');
+  if(name==='make'){mk=0;ms=0;showMake(false);}
+  if(name==='quiz')startQuiz();
+  scrollTo(0,0);
+}
+$('backBtn').addEventListener('click',e=>{if(current!=='menu'){e.preventDefault();go('menu');}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+</script>
+</body></html>
