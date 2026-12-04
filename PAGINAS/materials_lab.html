@@ -233,6 +233,20 @@ function confetti(n=60){if(matchMedia('(prefers-reduced-motion: reduce)').matche
     c.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%7]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s;border-radius:${Math.random()<.5?'50%':'3px'}`;
     document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
 }
+/* wind sound (made in the browser, no file needed) */
+let actx=null;
+function windSound(sec=5,strong=1){try{
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  const t=actx.currentTime,len=actx.sampleRate*sec,buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);
+  let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.5;}
+  const src=actx.createBufferSource();src.buffer=buf;
+  const f=actx.createBiquadFilter();f.type='bandpass';f.Q.value=0.8;
+  f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(900,t+sec*.3);f.frequency.linearRampToValueAtTime(500,t+sec*.55);
+  f.frequency.linearRampToValueAtTime(1100,t+sec*.75);f.frequency.linearRampToValueAtTime(350,t+sec);
+  const g=actx.createGain();g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(1.6*strong,t+sec*.25);
+  g.gain.linearRampToValueAtTime(1.1*strong,t+sec*.55);g.gain.linearRampToValueAtTime(1.7*strong,t+sec*.75);g.gain.exponentialRampToValueAtTime(0.001,t+sec);
+  src.connect(f);f.connect(g);g.connect(actx.destination);src.start(t);src.stop(t+sec);
+}catch(e){}}
 /* restart a GIF from the first frame */
 function playGif(img,src){img.src=IMG+src+'?t='+Date.now();}
 const kw=(w,t)=>`<span class="k kw-${w}">${t||w}</span>`;
@@ -325,7 +339,7 @@ pickCards('windPick','house_img',(m,b)=>{
   say(`The ${houseName[m.id]}. Press the button. Blow!`);
 });
 $('huff').onclick=()=>{if(!hCur)return;const m=hCur;
-  say('Whoosh! The wind blows!');
+  windSound(m.id==='straw'?7.5:5.2);setTimeout(()=>say('Whoosh! The wind blows!'),300);
   playGif($('windImg'),m.wind_gif);$('huff').classList.add('hidden');
   setTimeout(()=>{$('windSay').innerHTML=`Is the ${houseName[m.id]} strong or weak?`;$('windChoice').classList.remove('hidden');hLock=false;
     say(`Is the ${houseName[m.id]} strong or weak?`)},4200);
