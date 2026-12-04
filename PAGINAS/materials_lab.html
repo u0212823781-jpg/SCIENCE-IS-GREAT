@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Three Little Pigs – Science is Great</title>
+<title>Materials Lab – Science is Great</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -120,19 +120,19 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
 
 <div class="top">
   <a class="pill" id="backBtn" href="../index.html">⬅ Home</a>
-  <h1 id="title">The Three Little Pigs</h1>
+  <h1 id="title">Materials Lab</h1>
   <div class="spacer"></div>
 </div>
 
 <!-- MENU -->
 <section id="s-menu">
-  <p class="lead">🐷🐷🐷 Straw, sticks and pebbles. Which house is <b>strong</b>?</p>
+  <p class="lead">🔬 Straw, sticks and pebbles. Which house is <b>strong</b>?</p>
   <div class="menu">
-    <button class="mcard" data-go="meet"><div class="ic" style="background:#fff3d6"><img src="../IMAGENES/PIGS/fc_straw.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Meet the Materials</div><div class="d">Straw, sticks, pebbles</div></button>
-    <button class="mcard" data-go="words"><div class="ic" style="background:#f0e6ff"><img src="../IMAGENES/PIGS/fc_heavy.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Word Cards</div><div class="d">Listen and say</div></button>
-    <button class="mcard" data-go="water"><div class="ic" style="background:#dff3ff"><img src="../IMAGENES/PIGS/fc_float_stick.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Float or Sink?</div><div class="d">The water test</div></button>
-    <button class="mcard" data-go="wind"><div class="ic"><img class="full" src="../IMAGENES/PIGS/fc_weak_straw.jpg" alt=""></div><div class="t">Huff and Puff!</div><div class="d">The wind test</div></button>
-    <button class="mcard" data-go="make"><div class="ic" style="background:#fff"><img src="../IMAGENES/PIGS/three_houses.jpg" alt=""></div><div class="t">Make the Houses</div><div class="d">Colour, glue, stick</div></button>
+    <button class="mcard" data-go="meet"><div class="ic" style="background:#fff3d6"><img src="../IMAGENES/MATERIALS_LAB/fc_straw.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Meet the Materials</div><div class="d">Straw, sticks, pebbles</div></button>
+    <button class="mcard" data-go="words"><div class="ic" style="background:#f0e6ff"><img src="../IMAGENES/MATERIALS_LAB/fc_heavy.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Word Cards</div><div class="d">Listen and say</div></button>
+    <button class="mcard" data-go="water"><div class="ic" style="background:#dff3ff"><img src="../IMAGENES/MATERIALS_LAB/fc_float_stick.jpg" alt="" style="mix-blend-mode:multiply"></div><div class="t">Float or Sink?</div><div class="d">The water test</div></button>
+    <button class="mcard" data-go="wind"><div class="ic"><img class="full" src="../IMAGENES/MATERIALS_LAB/fc_weak_straw.jpg" alt=""></div><div class="t">Wind Test</div><div class="d">Strong or weak?</div></button>
+    <button class="mcard" data-go="make"><div class="ic" style="background:#fff"><img src="../IMAGENES/MATERIALS_LAB/three_houses.jpg" alt=""></div><div class="t">Make the Houses</div><div class="d">Colour, glue, stick</div></button>
     <button class="mcard" data-go="quiz"><div class="ic" style="background:#ffe3ec"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(60px,8vw,100px)">⭐</span></div><div class="t">Quiz</div><div class="d">Light or heavy?</div></button>
   </div>
 </section>
@@ -165,8 +165,8 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
     <div class="side">
       <div class="say" id="waterSay"></div>
       <div class="choice" id="waterChoice">
-        <button class="cbtn" data-a="float"><img src="../IMAGENES/PIGS/fc_float_stick.jpg" alt="">Float ⬆️</button>
-        <button class="cbtn" data-a="sink"><img src="../IMAGENES/PIGS/fc_sink.jpg" alt="">Sink ⬇️</button>
+        <button class="cbtn" data-a="float"><img src="../IMAGENES/MATERIALS_LAB/fc_float_stick.jpg" alt="">Float ⬆️</button>
+        <button class="cbtn" data-a="sink"><img src="../IMAGENES/MATERIALS_LAB/fc_sink.jpg" alt="">Sink ⬇️</button>
       </div>
       <button class="big blue hidden" id="waterReplay">🔁 Watch again</button>
     </div>
@@ -175,13 +175,13 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
 
 <!-- HUFF AND PUFF -->
 <section id="s-wind" class="hidden">
-  <p class="lead">The wolf blows! 🐺💨 Is the house <b>strong</b> or <b>weak</b>?</p>
+  <p class="lead">The wind blows! 💨 Is the house <b>strong</b> or <b>weak</b>?</p>
   <div class="pick" id="windPick"></div>
   <div class="stage hidden" id="windStage">
     <div class="frame" id="windFrame"><img id="windImg" alt=""></div>
     <div class="side">
       <div class="say" id="windSay"></div>
-      <button class="big red" id="huff">🐺💨 Huff and puff!</button>
+      <button class="big blue" id="huff">💨 Blow!</button>
       <div class="choice hidden" id="windChoice">
         <button class="cbtn" data-a="strong">💪 Strong</button>
         <button class="cbtn" data-a="weak">🥺 Weak</button>
@@ -219,7 +219,7 @@ section{position:relative;z-index:1;padding-bottom:calc(3*var(--vh))}
 </section>
 
 <script>
-const IMG='../IMAGENES/PIGS/';
+const IMG='../IMAGENES/MATERIALS_LAB/';
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let voice=null;
@@ -322,10 +322,10 @@ pickCards('windPick','house_img',(m,b)=>{
   $('windImg').src=IMG+m.house_img;$('windSay').innerHTML=`The ${houseName[m.id]}.`;
   $('huff').classList.remove('hidden');$('windChoice').classList.add('hidden');
   $('windChoice').querySelectorAll('.cbtn').forEach(x=>x.classList.remove('right','wrong'));
-  say(`The ${houseName[m.id]}. Press the button. Huff and puff!`);
+  say(`The ${houseName[m.id]}. Press the button. Blow!`);
 });
 $('huff').onclick=()=>{if(!hCur)return;const m=hCur;
-  say("I'll huff, and I'll puff, and I'll blow your house down!");
+  say('Whoosh! The wind blows!');
   playGif($('windImg'),m.wind_gif);$('huff').classList.add('hidden');
   setTimeout(()=>{$('windSay').innerHTML=`Is the ${houseName[m.id]} strong or weak?`;$('windChoice').classList.remove('hidden');hLock=false;
     say(`Is the ${houseName[m.id]} strong or weak?`)},4200);
